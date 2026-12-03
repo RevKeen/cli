@@ -1,12 +1,13 @@
 {
   "name": "@revkeen/cli-binary",
   "version": "0.3.1",
-  "description": "RevKeen CLI — manage payments, subscriptions & billing from your terminal",
+  "description": "RevKeen CLI \u2014 manage payments, subscriptions & billing from your terminal",
   "bin": {
     "revkeen": "run.js"
   },
   "scripts": {
-    "postinstall": "node install.js"
+    "postinstall": "node install.js",
+    "test": "node --test install.test.js"
   },
   "files": [
     "install.js",

@@ -246,13 +246,19 @@ async function main() {
   console.log(`Installed revkeen v${VERSION} to ${binaryPath}`);
 }
 
-main().catch((err) => {
-  // In CI or monorepo installs, the release may not exist yet.
-  // Don't fail pnpm install — the binary is only needed by npm consumers.
-  if (process.env.CI || process.env.REVKEEN_SKIP_CLI_DOWNLOAD) {
-    console.warn(`Skipping revkeen CLI download (CI): ${err.message}`);
-    process.exit(0);
-  }
-  console.error(`Failed to install revkeen: ${err.message}`);
-  process.exit(1);
-});
+// Run only as the postinstall script. When required (by install.test.js) the
+// module exports its checks instead, so they can be tested without a download.
+if (require.main === module) {
+  main().catch((err) => {
+    // In CI or monorepo installs, the release may not exist yet.
+    // Don't fail pnpm install — the binary is only needed by npm consumers.
+    if (process.env.CI || process.env.REVKEEN_SKIP_CLI_DOWNLOAD) {
+      console.warn(`Skipping revkeen CLI download (CI): ${err.message}`);
+      process.exit(0);
+    }
+    console.error(`Failed to install revkeen: ${err.message}`);
+    process.exit(1);
+  });
+}
+
+module.exports = { assertHttps, downloadFile, verifyDigest, expectedDigest };
